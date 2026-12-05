@@ -5,83 +5,126 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>きぶんソング（試作版）</title>
 <style>
-:root{--bg:#0e0e16;--card:#191924;--line:#2a2a3b;--text:#f4f4f8;--sub:#a0a0b6;--accent:#ff5c8a;--accent2:#7c5cff;--ok:#3ad29f;--warn:#ffb547}
+:root{--paper:#ece3d0;--cream:#f8f2e4;--ink:#1f1c18;--ink2:#6a6155;--line:#1f1c18;--orange:#e0532b;--mustard:#e7b13c;--teal:#2b7a73;--blue:#2e4a7a;--accent:#e0532b;--sub:#6a6155;--text:#1f1c18;--ok:#2b7a73;--warn:#b5651d;
+  --serif:"Hiragino Mincho ProN","Yu Mincho","YuMincho","Noto Serif JP",Georgia,serif;--mono:"SF Mono","Menlo","Consolas","Roboto Mono",ui-monospace,monospace;--sans:-apple-system,BlinkMacSystemFont,"Hiragino Sans","Hiragino Kaku Gothic ProN","Noto Sans JP",sans-serif}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
-html,body{margin:0;background:var(--bg);color:var(--text)}
-body{font-family:-apple-system,BlinkMacSystemFont,"Hiragino Sans","Hiragino Kaku Gothic ProN","Noto Sans JP",sans-serif;padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left)}
-.wrap{max-width:520px;margin:0 auto;padding:14px 14px 90px}
-header{padding:6px 2px 0}
-header h1{font-size:24px;margin:6px 0 2px;letter-spacing:.02em}
-header h1 span{background:linear-gradient(90deg,var(--accent),var(--accent2));-webkit-background-clip:text;background-clip:text;color:transparent}
-header p{margin:0;color:var(--sub);font-size:13px}
-.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:14px;margin-top:14px}
-.step{font-size:11px;color:var(--accent);font-weight:800;letter-spacing:.08em}
-h2{font-size:17px;margin:2px 0 10px}
-.chips{display:flex;flex-wrap:wrap;gap:8px}
-.chip{border:1px solid var(--line);background:#232334;color:var(--text);border-radius:999px;padding:9px 13px;font-size:15px;cursor:pointer;user-select:none}
-.chip.on{background:var(--accent);border-color:var(--accent);color:#fff;font-weight:700}
-.label{font-size:12px;color:var(--sub);margin:12px 0 6px}
-.btn{display:block;width:100%;border:0;border-radius:14px;padding:14px;font-size:16px;font-weight:800;color:#fff;background:linear-gradient(135deg,var(--accent),var(--accent2));margin-top:12px;cursor:pointer;font-family:inherit}
-.btn.sub{background:#2a2a3d;font-weight:700}
-.btn.rec{background:#e5384f}
-.btn:disabled{opacity:.35;cursor:default}
+html,body{margin:0;color:var(--ink)}
+html{background:var(--paper)}
+body{font-family:var(--sans);padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left);
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .12 0 0 0 0 .1 0 0 0 0 .08 0 0 0 .09 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+.wrap{max-width:520px;margin:0 auto;padding:18px 16px 96px}
+/* ---- ヘッダー：ペダルの銘板風 ---- */
+header{padding:10px 2px 6px;border-bottom:2px solid var(--ink);margin-bottom:6px;position:relative}
+header .brand{display:flex;align-items:baseline;gap:10px}
+header h1{font-family:var(--serif);font-weight:700;font-size:34px;margin:0;letter-spacing:.04em;line-height:1}
+header h1 i{font-style:italic;font-family:Georgia,"Times New Roman",serif;font-weight:400;font-size:18px;letter-spacing:.02em;color:var(--orange);margin-left:2px}
+header .ver{font-family:var(--mono);font-size:10px;letter-spacing:.18em;border:1.5px solid var(--ink);border-radius:20px;padding:2px 8px;margin-left:auto;align-self:center}
+header p{margin:8px 0 2px;color:var(--ink2);font-size:13px}
+header .stripe{display:flex;height:6px;margin-top:10px;border-radius:3px;overflow:hidden}
+header .stripe b{flex:1}
+/* ---- 各ステップ：筐体（エンクロージャー） ---- */
+.card{background:var(--cream);border:2px solid var(--ink);border-radius:16px;padding:0 16px 16px;margin-top:18px;box-shadow:4px 4px 0 var(--ink);position:relative;overflow:hidden}
+.step{display:flex;align-items:center;gap:10px;margin:0 -16px 12px;padding:9px 16px;border-bottom:2px solid var(--ink);background:var(--c,var(--orange));color:var(--ink)}
+.step .no{font-family:var(--serif);font-size:22px;font-weight:700;line-height:1}
+.step .en{font-family:var(--mono);font-size:11px;letter-spacing:.22em;font-weight:700}
+.step .screw{margin-left:auto;width:11px;height:11px;border-radius:50%;border:1.5px solid var(--ink);background:linear-gradient(135deg,transparent 45%,var(--ink) 45% 55%,transparent 55%),var(--cream)}
+section.card:nth-of-type(1){--c:var(--orange)}section.card:nth-of-type(2){--c:var(--mustard)}section.card:nth-of-type(3){--c:#d9c7a3}
+section.card:nth-of-type(4){--c:var(--teal)}section.card:nth-of-type(5){--c:var(--blue)}section.card:nth-of-type(6){--c:var(--mustard)}
+section.card:nth-of-type(4) .step,section.card:nth-of-type(5) .step{color:var(--cream)}
+section.card:nth-of-type(4) .screw,section.card:nth-of-type(5) .screw{border-color:var(--cream)}
+h2{font-family:var(--serif);font-size:19px;margin:2px 0 12px;font-weight:700;letter-spacing:.03em}
+.label{font-family:var(--mono);font-size:10.5px;letter-spacing:.16em;color:var(--ink2);margin:16px 0 7px;text-transform:uppercase;display:flex;align-items:center;gap:8px}
+.label:after{content:"";flex:1;height:1px;background:repeating-linear-gradient(90deg,var(--ink2) 0 3px,transparent 3px 6px);opacity:.5}
+.label small{letter-spacing:.02em;text-transform:none;font-family:var(--sans)}
+/* ---- 選択ボタン：ハードウェアのスイッチ＋LED ---- */
+.chips{display:flex;flex-wrap:wrap;gap:7px}
+.chip{border:1.5px solid var(--ink);background:var(--cream);color:var(--ink);border-radius:8px;padding:8px 11px 8px 24px;font-size:14px;cursor:pointer;user-select:none;font-family:var(--sans);position:relative;box-shadow:0 2px 0 var(--ink);transition:transform .06s}
+.chip:before{content:"";position:absolute;left:9px;top:50%;width:7px;height:7px;margin-top:-3.5px;border-radius:50%;background:#cbbf9f;border:1px solid #8a7f66}
+.chip:active{transform:translateY(2px);box-shadow:0 0 0 var(--ink)}
+.chip.on{background:var(--ink);color:var(--cream);font-weight:700}
+.chip.on:before{background:#ff6a3d;border-color:#ff6a3d;box-shadow:0 0 6px 1px #ff6a3dcc}
+/* ---- ボタン ---- */
+.btn{display:block;width:100%;border:2px solid var(--ink);border-radius:12px;padding:14px;font-size:15px;font-weight:700;color:var(--cream);background:var(--ink);margin-top:14px;cursor:pointer;font-family:var(--sans);letter-spacing:.06em;box-shadow:0 3px 0 #000;transition:transform .06s}
+.btn:active{transform:translateY(3px);box-shadow:none}
+.btn.sub{background:var(--cream);color:var(--ink);box-shadow:0 3px 0 var(--ink)}
+.btn.rec{background:var(--orange);color:var(--cream)}
+.btn:disabled{opacity:.38;cursor:default;transform:none}
 .row{display:flex;gap:8px}.row .btn{flex:1}
-.info{font-size:13px;color:var(--sub);margin-top:10px;line-height:1.6}
-.info b{color:var(--text)}
-#rollBox{position:relative;margin-top:4px}
-canvas#roll{width:100%;height:190px;display:block;background:#11111a;border-radius:12px}
-#kara{min-height:58px;margin:10px 2px 8px;font-size:20px;font-weight:800;line-height:1.35;word-break:break-all}
-#kara .done{color:var(--accent)}
-#kara .todo{color:#fff}
-#kara .next{display:block;font-size:14px;color:var(--sub);font-weight:600;margin-top:2px}
-#count{position:absolute;inset:0;display:none;align-items:center;justify-content:center;font-size:64px;font-weight:900;color:#fff;text-shadow:0 2px 20px #000a;pointer-events:none}
-textarea,input[type=text]{width:100%;background:#11111a;border:1px solid var(--line);color:var(--text);border-radius:12px;padding:12px;font-size:16px;font-family:inherit;line-height:1.6}
-textarea{min-height:130px;resize:vertical}
-.hint{font-size:13px;margin-top:8px;display:grid;gap:5px}
-.hint div{display:flex;align-items:center;gap:8px;background:#13131d;border-radius:10px;padding:7px 10px}
-.hint .n{color:var(--accent);font-weight:800;width:18px}
-.hint .dots{letter-spacing:2px;color:#8f86ff;flex:1;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
-.hint .st{font-size:12px;color:var(--sub);white-space:nowrap}
-.hint .st.ok{color:var(--ok)}.hint .st.ng{color:var(--warn)}
-.sl{margin-top:12px}
-.sl .top{display:flex;justify-content:space-between;font-size:13px;color:var(--sub)}
-.sl .top b{color:var(--text);font-weight:700}
-input[type=range]{width:100%;accent-color:var(--accent);height:28px}
-.tog{display:flex;align-items:center;justify-content:space-between;margin-top:12px;font-size:14px}
-.sw{position:relative;width:50px;height:30px;flex:none}
+.info{font-size:13px;color:var(--ink2);margin-top:12px;line-height:1.7;border-top:1px dashed var(--ink2);padding-top:10px}
+.info b{color:var(--ink)}
+/* ---- 表示窓 ---- */
+#rollBox{position:relative;margin-top:4px;border:2px solid var(--ink);border-radius:10px;overflow:hidden}
+canvas#roll{width:100%;height:190px;display:block;background:#1d1b17}
+#kara{min-height:58px;margin:4px 2px 10px;font-size:21px;font-weight:700;line-height:1.4;word-break:break-all;font-family:var(--serif)}
+#kara .done{color:var(--orange)}
+#kara .todo{color:var(--ink)}
+#kara .next{display:block;font-size:13px;color:var(--ink2);font-weight:500;margin-top:2px;font-family:var(--sans)}
+#count{position:absolute;inset:0;display:none;align-items:center;justify-content:center;font-size:72px;font-weight:700;color:var(--mustard);font-family:var(--serif);pointer-events:none}
+textarea,input[type=text]{width:100%;background:#fffaf0;border:1.5px solid var(--ink);color:var(--ink);border-radius:10px;padding:12px;font-size:16px;font-family:var(--sans);line-height:1.7;box-shadow:inset 0 2px 0 #0000000d}
+textarea{min-height:130px;resize:vertical;background-image:repeating-linear-gradient(transparent 0 26.2px,#d8ccb1 26.2px 27.2px);background-attachment:local;background-position:0 11px}
+.hint{font-size:13px;margin-top:10px;display:grid;gap:5px}
+.hint div{display:flex;align-items:center;gap:8px;border:1px solid #cfc3a8;background:#fffaf0;border-radius:8px;padding:7px 10px}
+.hint .n{color:var(--orange);font-weight:700;width:18px;font-family:var(--mono)}
+.hint .dots{letter-spacing:2px;color:var(--teal);flex:1;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+.hint .st{font-size:12px;color:var(--ink2);white-space:nowrap;font-family:var(--mono)}
+.hint .st.ok{color:var(--teal)}.hint .st.ng{color:var(--orange)}
+/* ---- フェーダー ---- */
+.sl{margin-top:14px}
+.sl .top{display:flex;justify-content:space-between;font-size:13px;color:var(--ink2)}
+.sl .top b{color:var(--ink);font-weight:700;font-family:var(--mono);font-size:12px;border:1.5px solid var(--ink);border-radius:5px;padding:0 6px;background:#fffaf0;min-width:44px;text-align:center}
+input[type=range]{-webkit-appearance:none;appearance:none;width:100%;height:30px;background:transparent;margin:2px 0 0}
+input[type=range]::-webkit-slider-runnable-track{height:6px;border-radius:3px;background:repeating-linear-gradient(90deg,#a89c80 0 1px,transparent 1px 10%),#e3d8bf;border:1.5px solid var(--ink)}
+input[type=range]::-moz-range-track{height:6px;border-radius:3px;background:#d8ccb1;border:1.5px solid var(--ink)}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:24px;height:24px;margin-top:-10px;border-radius:50%;background:radial-gradient(circle at 50% 22%,var(--ink) 0 2px,transparent 2.5px),var(--mustard);border:2px solid var(--ink);box-shadow:0 2px 0 var(--ink)}
+input[type=range]::-moz-range-thumb{width:22px;height:22px;border-radius:50%;background:var(--mustard);border:2px solid var(--ink)}
+/* ---- トグル：DIPスイッチ ---- */
+.tog{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:14px;font-size:14px}
+.tog small{color:var(--ink2)}
+.sw{position:relative;width:54px;height:28px;flex:none}
 .sw input{opacity:0;width:0;height:0}
-.sw span{position:absolute;inset:0;background:#33334a;border-radius:30px;transition:.2s}
-.sw span:before{content:"";position:absolute;width:24px;height:24px;left:3px;top:3px;background:#fff;border-radius:50%;transition:.2s}
-.sw input:checked+span{background:var(--accent)}
-.sw input:checked+span:before{transform:translateX(20px)}
-.note{font-size:12px;color:var(--sub);background:#13131d;border-radius:10px;padding:10px;margin-top:10px;line-height:1.6}
-.note.warn{border:1px solid #5a4520;color:#f3d9a8}
-.status{font-size:13px;color:var(--sub);margin-top:8px;min-height:18px}
-#vwrap{margin-top:12px;display:none}
-#vcanvas,#vprev{width:100%;max-width:260px;display:block;margin:0 auto;border-radius:14px;background:#000;aspect-ratio:9/16}
+.sw span{position:absolute;inset:0;background:#d8ccb1;border:2px solid var(--ink);border-radius:6px;transition:.15s}
+.sw span:before{content:"";position:absolute;width:20px;height:18px;left:3px;top:3px;background:var(--cream);border:2px solid var(--ink);border-radius:3px;transition:.15s;box-sizing:border-box}
+.sw span:after{content:"OFF";position:absolute;right:5px;top:5px;font:700 8.5px var(--mono);letter-spacing:.05em;color:var(--ink2)}
+.sw input:checked+span{background:var(--teal)}
+.sw input:checked+span:before{transform:translateX(26px)}
+.sw input:checked+span:after{content:"ON";left:6px;right:auto;color:var(--cream)}
+.note{font-size:12.5px;color:var(--ink2);border:1.5px dashed #a89c80;border-radius:10px;padding:10px 12px;margin-top:10px;line-height:1.7;background:#fffaf0}
+.note.warn{border-color:var(--orange);color:#8a3a1c}
+.status{font-size:12.5px;color:var(--ink2);margin-top:9px;min-height:18px;font-family:var(--sans)}
+#vwrap{margin-top:14px;display:none}
+#vcanvas,#vprev{width:100%;max-width:240px;display:block;margin:0 auto;border-radius:12px;background:#000;aspect-ratio:9/16;border:2px solid var(--ink);box-shadow:4px 4px 0 var(--ink)}
 #vprev{display:none}
+#pkgPrevWrap{margin:14px 0}#pkgPrev{width:100%;max-width:190px;display:block;margin:0 auto;border-radius:12px;background:#000;aspect-ratio:9/16;border:2px solid var(--ink);box-shadow:4px 4px 0 var(--ink)}
+details{margin:14px 0 4px;border:1.5px solid var(--ink);border-radius:10px;padding:10px 12px;background:#fffaf0}
+summary{cursor:pointer;font-weight:700;font-family:var(--mono);font-size:12px;letter-spacing:.12em}
+.howto{padding-left:20px;line-height:1.75;font-size:14px}.howto li{margin:6px 0}
+.swatch{width:34px;height:34px;border-radius:50%;border:2px solid var(--ink);cursor:pointer;box-shadow:0 2px 0 var(--ink);padding:0}
+.swatch.on{outline:3px solid var(--orange);outline-offset:2px}
+.label .mini{font-family:var(--sans);letter-spacing:0;text-transform:none;font-size:12px}
 .hide{display:none!important}
-#toast{position:fixed;left:50%;bottom:calc(20px + env(safe-area-inset-bottom));transform:translateX(-50%) translateY(30px);background:#2d2d42;color:#fff;padding:11px 16px;border-radius:12px;font-size:14px;opacity:0;transition:.25s;pointer-events:none;max-width:90vw;text-align:center;z-index:9}
+#toast{position:fixed;left:50%;bottom:calc(20px + env(safe-area-inset-bottom));transform:translateX(-50%) translateY(30px);background:var(--ink);color:var(--cream);padding:11px 16px;border-radius:10px;font-size:14px;opacity:0;transition:.25s;pointer-events:none;max-width:90vw;text-align:center;z-index:9;border:2px solid var(--ink);box-shadow:3px 3px 0 var(--orange)}
 #toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
-.mini{font-size:13px;color:var(--sub);text-decoration:underline;background:none;border:0;padding:8px 0 0;cursor:pointer;font-family:inherit}
-.busy{display:inline-block;width:14px;height:14px;border:2px solid #fff4;border-top-color:#fff;border-radius:50%;animation:sp 1s linear infinite;vertical-align:-2px;margin-right:6px}
+.mini{font-size:13px;color:var(--ink2);text-decoration:underline;background:none;border:0;padding:10px 0 0;cursor:pointer;font-family:inherit}
+.busy{display:inline-block;width:12px;height:12px;border:2px solid currentColor;border-right-color:transparent;border-radius:50%;animation:sp 1s linear infinite;vertical-align:-1px;margin-right:6px}
 @keyframes sp{to{transform:rotate(360deg)}}
+footer{text-align:center;font-family:var(--mono);font-size:10px;letter-spacing:.2em;color:var(--ink2);margin-top:26px}
 </style>
 </head>
 <body>
 <div class="wrap">
 <header>
-  <h1><span>きぶんソング</span> <small style="font-size:12px;color:var(--sub);font-weight:600">試作版</small></h1>
+  <div class="brand"><h1>きぶんソング<i>kibun song</i></h1><span class="ver">PROTO</span></div>
   <p>今日の気分を歌詞にして、20〜30秒のオリジナル曲に。</p>
+  <div class="stripe"><b style="background:var(--orange)"></b><b style="background:var(--mustard)"></b><b style="background:#d9c7a3"></b><b style="background:var(--teal)"></b><b style="background:var(--blue)"></b></div>
 </header>
 
 <!-- STEP 1 -->
 <section class="card">
-  <div class="step">STEP 1</div>
-  <h2>ジャンル（気分）をえらぶ</h2>
-  <div class="label" style="margin-top:0">邦楽</div>
+  <div class="step"><span class="no">01</span><span class="en">SELECT</span><span class="screw"></span></div>
+  <h2>曲をえらぶ</h2>
+  <div class="label" style="margin-top:4px">邦楽</div>
   <div class="chips" id="jpChips"></div>
-  <div class="label">洋楽トレンド</div>
+  <div class="label">洋楽</div>
   <div class="chips" id="wChips"></div>
   <div class="label">コード進行</div>
   <div class="chips" id="progChips"></div>
@@ -91,15 +134,15 @@ input[type=range]{width:100%;accent-color:var(--accent);height:28px}
   <div class="chips" id="rangeChips"></div>
   <div class="label">終わり方</div>
   <div class="chips" id="endChips"></div>
-  <div class="tog" style="margin-top:14px;background:#13131d;border-radius:12px;padding:10px 12px"><span>🎮 <b>ファミコン</b> <small style="color:var(--sub)">（8bit音源で生成）</small></span><label class="sw"><input type="checkbox" id="famicom"><span></span></label></div>
-  <button class="btn" id="genBtn">🎲 曲をつくる</button>
+  <div class="tog" style="margin-top:16px;border:1.5px solid var(--ink);border-radius:10px;padding:10px 12px;background:#fffaf0"><span><b>ファミコン</b> <small style="color:var(--sub)">（8bit音源で生成）</small></span><label class="sw"><input type="checkbox" id="famicom"><span></span></label></div>
+  <button class="btn" id="genBtn">曲をつくる</button>
   <div class="status" id="genStatus"></div>
   <div class="info" id="songInfo"></div>
 </section>
 
 <!-- STEP 2 -->
 <section class="card">
-  <div class="step">STEP 2</div>
+  <div class="step"><span class="no">02</span><span class="en">LISTEN</span><span class="screw"></span></div>
   <h2>メロディを聴いて覚える</h2>
   <div id="kara"></div>
   <div id="rollBox"><canvas id="roll"></canvas><div id="count"></div></div>
@@ -111,7 +154,7 @@ input[type=range]{width:100%;accent-color:var(--accent);height:28px}
 
 <!-- STEP 3 -->
 <section class="card">
-  <div class="step">STEP 3</div>
+  <div class="step"><span class="no">03</span><span class="en">LYRICS</span><span class="screw"></span></div>
   <h2>歌詞をのせる</h2>
   <textarea id="lyrics" placeholder="1行＝1フレーズ（全4行）&#10;例）&#10;きょうはねむいけど&#10;コーヒーのんだ&#10;まどのそとは あおぞら&#10;なんとかなるさ"></textarea>
   <div class="hint" id="hint"></div>
@@ -120,10 +163,10 @@ input[type=range]{width:100%;accent-color:var(--accent);height:28px}
 
 <!-- STEP 4 -->
 <section class="card">
-  <div class="step">STEP 4</div>
+  <div class="step"><span class="no">04</span><span class="en">RECORD</span><span class="screw"></span></div>
   <h2>歌って録音</h2>
-  <div class="note">🎧 イヤホン推奨（有線がおすすめ）。イントロのカウント「4・3・2・1」のあとに歌い始めます。</div>
-  <div class="tog"><span>🔊 スピーカーで歌う <small style="color:var(--sub)">（イヤホンなし：録音後に伴奏の音を自動で消します）</small></span><label class="sw"><input type="checkbox" id="spkMode"><span></span></label></div>
+  <div class="note">イヤホン推奨（有線がおすすめ）。イントロのカウント「4・3・2・1」のあとに歌い始めます。</div>
+  <div class="tog"><span>スピーカーで歌う <small style="color:var(--sub)">（イヤホンなし：録音後に伴奏の音を自動で消します）</small></span><label class="sw"><input type="checkbox" id="spkMode"><span></span></label></div>
   <div class="sl"><div class="top"><span>ガイドメロディの音量</span><b id="guideV">70</b></div><input type="range" id="guideVol" min="0" max="100" value="70"></div>
   <button class="btn rec" id="recBtn">● 録音スタート</button>
   <div class="status" id="recStatus"></div>
@@ -137,14 +180,14 @@ input[type=range]{width:100%;accent-color:var(--accent);height:28px}
 
 <!-- STEP 5 -->
 <section class="card">
-  <div class="step">STEP 5</div>
+  <div class="step"><span class="no">05</span><span class="en">MIX</span><span class="screw"></span></div>
   <h2>仕上げる</h2>
   <div class="sl"><div class="top"><span>音程補正</span><b id="corrV">70%</b></div><input type="range" id="corr" min="0" max="100" value="70"></div>
   <div class="tog"><span>ケロケロ（ロボ声）</span><label class="sw"><input type="checkbox" id="hard"><span></span></label></div>
-  <div class="label" style="margin-top:12px">🎭 ボイスチェンジャー <small style="color:var(--sub)">（声の高さと声の太さ・細さを別々に変えて自然に変身）</small></div>
+  <div class="label" style="margin-top:12px">ボイスチェンジャー <small style="color:var(--sub)">（声の高さと声の太さ・細さを別々に変えて自然に変身）</small></div>
   <div class="chips" id="voiceChips"></div>
   <div class="sl" id="voiceAmtRow"><div class="top"><span>変身の強さ</span><b id="voiceAmtV">70</b></div><input type="range" id="voiceAmt" min="0" max="100" value="70"></div>
-  <div class="label" style="margin-top:12px">🎛 ヴィンテージコンプ <small style="color:var(--sub)">（1176風：声とミックスに真空管時代の質感）</small></div>
+  <div class="label" style="margin-top:12px">ヴィンテージコンプ <small style="color:var(--sub)">（1176風：声とミックスに真空管時代の質感）</small></div>
   <div class="chips" id="compChips"></div>
   <div class="sl" id="compAmtRow"><div class="top"><span>かかり具合</span><b id="compAmtV">50</b></div><input type="range" id="compAmt" min="0" max="100" value="50"></div>
   <div class="tog"><span>ガイドメロディを残す <small style="color:var(--sub)">（オフ＝補正した声だけで仕上げ）</small></span><label class="sw"><input type="checkbox" id="keepGuide"><span></span></label></div>
@@ -159,19 +202,52 @@ input[type=range]{width:100%;accent-color:var(--accent);height:28px}
 
 <!-- STEP 6 -->
 <section class="card">
-  <div class="step">STEP 6</div>
-  <h2>保存してSNSへ</h2>
-  <div class="label">曲のタイトル（動画に表示）</div>
-  <input type="text" id="title" placeholder="例）ねむいけどがんばる日" maxlength="24">
-  <button class="btn" id="vidBtn" disabled>🎬 縦型動画をつくる（20〜30秒）</button>
+  <div class="step"><span class="no">06</span><span class="en">SHARE</span><span class="screw"></span></div>
+  <h2>写真をえらんで投稿パッケージに</h2>
+  <div class="note">好きな写真1枚と、あなたの曲をセットにした縦型動画（9:16）を作ります。写真を選ばなくても、曲の気分に合った背景で完成します。<br>写真も声もすべてこの端末の中だけで処理し、どこにも送信しません。</div>
+  <div id="pkgPrevWrap"><canvas id="pkgPrev" width="360" height="640"></canvas></div>
+  <div class="row">
+    <label class="btn sub" style="text-align:center">写真をえらぶ<input type="file" id="pkgImg" accept="image/*" hidden></label>
+    <button class="btn sub" id="pkgClear">おまかせ背景</button>
+  </div>
+  <div class="label">写真に入れる文字</div>
+  <textarea id="txtIn" rows="2" style="min-height:64px" placeholder="例）ねむいけど がんばる日&#10;（空のままなら文字なし）" maxlength="40"></textarea>
+  <div class="label">字体 <button class="mini" id="txtAuto" style="padding:0;margin-left:auto">曲に合わせる</button></div>
+  <div class="chips" id="txtFont"></div>
+  <div class="label">かざり</div>
+  <div class="chips" id="txtBox"></div>
+  <div class="label">色</div>
+  <div class="chips" id="txtColor"></div>
+  <div class="sl"><div class="top"><span>文字の大きさ</span><b id="txtSizeV">100%</b></div><input type="range" id="txtSize" min="50" max="200" value="100"></div>
+  <div class="label">位置 <small>（プレビューの文字を指で動かすこともできます）</small></div>
+  <div class="row"><button class="btn sub" id="txtTop" style="margin-top:0">上</button><button class="btn sub" id="txtMid" style="margin-top:0">まんなか</button><button class="btn sub" id="txtBot" style="margin-top:0">下</button></div>
+  <details id="pkgMore"><summary>こだわり設定</summary>
+    <div class="sl"><div class="top"><span>写真の位置（横）</span><b id="pkgXV">0</b></div><input type="range" id="pkgX" min="-100" max="100" value="0"></div>
+    <div class="sl"><div class="top"><span>写真の位置（縦）</span><b id="pkgYV">0</b></div><input type="range" id="pkgY" min="-100" max="100" value="0"></div>
+    <div class="sl"><div class="top"><span>拡大</span><b id="pkgZV">100%</b></div><input type="range" id="pkgZ" min="100" max="250" value="100"></div>
+    <div class="tog"><span>ゆっくりズーム（動きを出す）</span><label class="sw"><input type="checkbox" id="pkgMotion" checked><span></span></label></div>
+    <div class="tog"><span>歌詞を表示する（カラオケ風）</span><label class="sw"><input type="checkbox" id="pkgLyrics"><span></span></label></div>
+    <div class="label">曲のタイトル（ファイル名・歌詞表示に使用）</div>
+    <input type="text" id="title" placeholder="例）ねむいけどがんばる日" maxlength="24">
+  </details>
+  <button class="btn" id="vidBtn" disabled>動画をつくる</button>
   <div id="vwrap"><canvas id="vcanvas" width="720" height="1280"></canvas><video id="vprev" playsinline controls></video></div>
   <div class="row">
     <button class="btn sub" id="saveVid" disabled>⬇ 動画を保存</button>
-    <button class="btn sub" id="shareVid" disabled>↗ 共有</button>
+    <button class="btn sub" id="shareVid" disabled>↗ 共有して投稿</button>
   </div>
-  <button class="btn sub" id="saveWav" disabled>🎵 音声（WAV）を保存</button>
-  <div class="status" id="vidStatus"></div>
+  <button class="btn sub" id="saveWav" disabled>音源だけ保存（WAV）</button>
+  <div class="status" id="vidStatus">自分で動画を編集したい人は「音源だけ保存」を使ってください。</div>
+  <details id="howto"><summary>投稿のしかた</summary>
+    <ol class="howto">
+      <li><b>動画をそのまま投稿（おすすめ）</b>：「共有して投稿」→ TikTok／Instagramを選ぶ。共有が出ないときは「動画を保存」して、各アプリの＋ボタンから保存した動画を選びます。</li>
+      <li><b>自分の動画に曲を乗せたいとき</b>：「音源だけ保存」→ CapCutなどの編集アプリで自分の動画を開き、オーディオ→端末の音源から保存した曲を追加→書き出して投稿。</li>
+      <li>投稿画面で、アプリ側のBGMは追加しないでください（曲が重なります）。</li>
+    </ol>
+    <div class="note">※ 各SNSの投稿画面は時期によって変わることがあります。</div>
+  </details>
 </section>
+<footer>KIBUN SONG — HANDMADE IN YOUR POCKET</footer>
 </div>
 <div id="toast"></div>
 
@@ -2258,25 +2334,30 @@ function unlockAudio(recording=false){
 function stopAll(){if(player){try{player.out.gain.value=0;player.out.disconnect();}catch(e){}(player.srcs||[]).forEach(s=>{try{s.stop();}catch(e){}});player=null;}cancelAnimationFrame(anim);$('#count').style.display='none';drawRoll(null);updateKara(null);}
 
 /* ---- チップ ---- */
+// 絵文字は使わない（画面に出る文字から自動で取り除く）
+const EMO=/\p{Extended_Pictographic}\uFE0F?\s?/gu,KEEP=/[▶■●↗⬇♪]/;
+const noEmo=s=>String(s).replace(EMO,m=>KEEP.test(m)?m:'').replace(/^\s+/,'');
+(()=>{const fix=n=>{if(n.nodeType===3){const v=n.nodeValue,w=v.replace(EMO,m=>KEEP.test(m)?m:'');if(w!==v)n.nodeValue=w;}else if(n.childNodes)n.childNodes.forEach(fix);};
+  fix(document.body);new MutationObserver(ms=>{for(const m of ms){if(m.type==='characterData')fix(m.target);else m.addedNodes.forEach(fix);}}).observe(document.body,{subtree:true,childList:true,characterData:true});})();
 function chipRow(el,entries,key,onPick){el.innerHTML='';for(const [k,label] of entries){const b=document.createElement('button');b.className='chip'+(state[key]===k?' on':'');b.textContent=label;b.dataset.k=k;
   b.onclick=()=>{state[key]=k;document.querySelectorAll(`[data-group="${key}"] .chip`).forEach(c=>c.classList.toggle('on',c.dataset.k===k));onPick&&onPick();newSong();};el.appendChild(b);}el.dataset.group=key;}
-chipRow($('#jpChips'),Object.entries(GENRES).filter(([k,g])=>g.group==='jp').map(([k,g])=>[k,g.emoji+' '+g.name]),'genre');
-chipRow($('#wChips'),Object.entries(GENRES).filter(([k,g])=>g.group==='w').map(([k,g])=>[k,g.emoji+' '+g.name]),'genre');
+chipRow($('#jpChips'),Object.entries(GENRES).filter(([k,g])=>g.group==='jp').map(([k,g])=>[k,g.name]),'genre');
+chipRow($('#wChips'),Object.entries(GENRES).filter(([k,g])=>g.group==='w').map(([k,g])=>[k,g.name]),'genre');
 chipRow($('#diffChips'),Object.entries(DIFF).map(([k,d])=>[k,d.name]),'diff');
-chipRow($('#progChips'),[['auto','🎲 おまかせ（ジャンルに合わせる）'],['komuro','🎆 小室進行'],['marusa','🌃 丸サ進行']],'progMode');
+chipRow($('#progChips'),[['auto','おまかせ'],['komuro','小室進行'],['marusa','丸サ進行']],'progMode');
 chipRow($('#rangeChips'),Object.entries(RANGES).map(([k,r])=>[k,r.name]),'range');
-chipRow($('#endChips'),[['loop','🔁 ループ（頭に戻る）'],['ending','🎬 エンディングあり']],'endMode');
+chipRow($('#endChips'),[['loop','ループ'],['ending','エンディングあり']],'endMode');
 
 let genJob=0;
 function songInfo(){const s=state.song,G=GENRES[s.genre];
-  $('#songInfo').innerHTML=`${s.famicom?'🎮 <b>ファミコン音源</b>　':''}${G.emoji} <b>${G.name}</b>（${G.tag}）<br>キー <b>${NOTE_NAMES[pc(s.root+(s.minor?9:0))]}${s.minor?'m':''}</b>　テンポ <b>${s.bpm}</b>　長さ 約<b>${Math.round(playLen(s))}</b>秒　終わり方 <b>${(s.ending==='loop'?'🔁 ループ':OUTRO_NAME[s.ending])}</b>${s.introPlan&&!s.famicom?'<br>イントロ <b>'+INTRO_NAME[s.introPlan.mode]+'</b>':''}${s.kitSpec&&!s.famicom?'　ドラム <b>'+({'808':'TR-808系','909':'TR-909系',linn:'LinnDrum系'}[s.kitSpec.name]||s.kitSpec.label)+'</b>':''}<br>コード${s.progMode&&s.progMode!=='auto'?'（'+PROG_MODES[s.progMode].name+'）':''} <b>${chordNamesOf(s).join(' → ')}</b>`;}
+  $('#songInfo').innerHTML=`${s.famicom?'<b>ファミコン音源</b>　':''}<b>${G.name}</b>（${G.tag}）<br>キー <b>${NOTE_NAMES[pc(s.root+(s.minor?9:0))]}${s.minor?'m':''}</b>　テンポ <b>${s.bpm}</b>　長さ 約<b>${Math.round(playLen(s))}</b>秒　終わり方 <b>${(s.ending==='loop'?'ループ':OUTRO_NAME[s.ending])}</b>${s.introPlan&&!s.famicom?'<br>イントロ <b>'+INTRO_NAME[s.introPlan.mode]+'</b>':''}${s.kitSpec&&!s.famicom?'　ドラム <b>'+({'808':'TR-808系','909':'TR-909系',linn:'LinnDrum系'}[s.kitSpec.name]||s.kitSpec.label)+'</b>':''}<br>コード${s.progMode&&s.progMode!=='auto'?'（'+PROG_MODES[s.progMode].name+'）':''} <b>${chordNamesOf(s).join(' → ')}</b>`;}
 async function newSong(){
   stopAll();const job=++genJob;
   state.song=generateSong(state.genre,state.diff,state.range,state.endMode,state.progMode);state.song.famicom=state.famicom;
   Object.assign(state,{backingBuf:null,guideBuf:null,raw:null,track:null,corrected:null,mixBuf:null,live:[],videoBlob:null});
   $('#vprev').style.display='none';$('#vwrap').style.display='none';
   const s=state.song,G=GENRES[s.genre];
-  songInfo();
+  songInfo();setTimeout(()=>{if(typeof txtApplyGenre==='function'){txtApplyGenre();txtFontReady().then(pkgPreview);}else if(typeof pkgPreview==='function')pkgPreview();},0);
   $('#recStatus').textContent='';$('#mixStatus').textContent='';$('#vidStatus').textContent='';
   updateLyrics();drawRoll(null);updateKara(null);
   await renderCurrent(job);
@@ -2289,7 +2370,7 @@ async function renderCurrent(job=genJob){
     await new Promise(r=>setTimeout(r,20));
     if(s.famicom){let bb=nesBuffer(c,s,{backing:true},len);await new Promise(r=>setTimeout(r,0));let gb=guideLevel(nesBuffer(c,s,{guide:true},len),bb,-8);
       if(s.loop){bb=foldLoop(c,bb,L);gb=foldLoop(c,gb,L);}if(job!==genJob)return;
-      state.backingBuf=bb;state.guideBuf=gb;$('#genStatus').textContent='できました！（🎮 ファミコン音源）';if(state.raw)analyzeAndMix(false);state.rendering=false;setReady();return;}
+      state.backingBuf=bb;state.guideBuf=gb;$('#genStatus').textContent='できました（ファミコン音源）';if(state.raw)analyzeAndMix(false);state.rendering=false;setReady();return;}
     const oc=offlineCtx(2,len,sr);await loadSynth(oc);scheduleSong(oc,oc.destination,s,0,{backing:1});let bb=await renderOffline(oc);if(job!==genJob)return;
     const og=offlineCtx(2,len,sr);const gbus=mkGain(og,1,og.destination);{const cv=og.createConvolver();cv.buffer=reverbIR(og);gbus.connect(mkGain(og,.18,cv));cv.connect(og.destination);}scheduleSong(og,gbus,s,0,{backing:0,guide:1});let gb=await renderOffline(og);if(job!==genJob)return;
     if(s.loop){bb=foldLoop(c,bb,L);gb=foldLoop(c,gb,L);}
@@ -2349,17 +2430,17 @@ function drawRoll(ts){
   const lo=s.lo-2,hi=s.hi+2,top=22,rowH=(H-top-6)/(hi-lo+1),y=m=>top+(hi-m)*rowH;
   g.font='11px sans-serif';
   for(let b=Math.max(0,Math.floor(start/16)-1);b<totalBars(s);b++){const x=(b*16-start)*stepW;if(x>W)break;
-    g.strokeStyle='#2a2a3b';g.lineWidth=1;g.beginPath();g.moveTo(x,0);g.lineTo(x,H);g.stroke();
-    g.fillStyle=b<s.intro?'#4c4c66':'#6d6d88';g.fillText(b<s.intro?'INTRO':b>=s.intro+BARS?'END':barLabel(s,b),x+4,13);}
+    g.strokeStyle='#3a352c';g.lineWidth=1;g.beginPath();g.moveTo(x,0);g.lineTo(x,H);g.stroke();
+    g.fillStyle=b<s.intro?'#6a6152':'#a39780';g.fillText(b<s.intro?'INTRO':b>=s.intro+BARS?'END':barLabel(s,b),x+4,13);}
   s.notes.forEach((n,i)=>{const x=(n.start-start)*stepW,w=Math.max(3,n.dur*stepW-2);if(x+w<0||x>W)return;
     const on=ts!=null&&cur>=n.start&&cur<n.start+n.dur;const yy=y(n.midi);
-    g.fillStyle=on?'#ff5c8a':(ts!=null&&cur>n.start+n.dur?'#4a3f86':'#7c5cff');
+    g.fillStyle=on?'#ff6a3d':(ts!=null&&cur>n.start+n.dur?'#6b5a2a':'#e7b13c');
     g.beginPath();g.roundRect?g.roundRect(x,yy,w,Math.max(4,rowH*.9),4):g.rect(x,yy,w,Math.max(4,rowH*.9));g.fill();
-    const ch=state.lyricMap[i];if(ch){g.fillStyle=on?'#fff':'#d8d8ea';g.font='bold 13px sans-serif';g.fillText(ch,x+1,yy-3);}});
+    const ch=state.lyricMap[i];if(ch){g.fillStyle=on?'#fff':'#efe3c8';g.font='bold 13px sans-serif';g.fillText(ch,x+1,yy-3);}});
   const dot=(t,m,col)=>{const x=(t/s.s16-start)*stepW;if(x<0||x>W)return;g.fillStyle=col;g.fillRect(x-1.5,y(m)+rowH*.45-1.5,3,3);};
-  if(state.live.length)for(const p of state.live)dot(p.t,p.m,'#3ad29f');
-  else if(state.track&&ts!=null){const tr=state.track,al=alignStart();for(let k=0;k<tr.f0.length;k+=2)if(tr.f0[k]){const t=k*tr.hopSec+tr.offSec-al;let m=ftom(tr.f0[k]);const nn=noteAt(s,t);if(nn)m=m+12*Math.round((nn.midi-m)/12);dot(t,m,'#3ad29f99');}}
-  g.strokeStyle='#fff';g.lineWidth=2;g.beginPath();g.moveTo(8*stepW,0);g.lineTo(8*stepW,H);g.stroke();
+  if(state.live.length)for(const p of state.live)dot(p.t,p.m,'#5fd1c4');
+  else if(state.track&&ts!=null){const tr=state.track,al=alignStart();for(let k=0;k<tr.f0.length;k+=2)if(tr.f0[k]){const t=k*tr.hopSec+tr.offSec-al;let m=ftom(tr.f0[k]);const nn=noteAt(s,t);if(nn)m=m+12*Math.round((nn.midi-m)/12);dot(t,m,'#5fd1c499');}}
+  g.strokeStyle='#ff6a3d';g.lineWidth=2;g.beginPath();g.moveTo(8*stepW,0);g.lineTo(8*stepW,H);g.stroke();
 }
 function animate(getTs,endTs,onEnd,period=0){
   const s=state.song,beat=4*s.s16,introT=s.intro*16*s.s16;
@@ -2539,7 +2620,7 @@ function drawVideoFrame(ts,an){
   g.fillStyle='rgba(0,0,0,.18)';g.fillRect(0,0,W,H);
   g.textAlign='center';g.fillStyle='#fff';g.font='800 46px "Hiragino Sans","Noto Sans JP",sans-serif';
   const title=$('#title').value.trim()||'きょうの きぶん';const tl=wrapText(g,'♪ '+title,620).slice(0,2);tl.forEach((l,i)=>g.fillText(l,W/2,170+i*58));
-  g.font='600 26px sans-serif';g.fillStyle='rgba(255,255,255,.8)';g.fillText(`${G.emoji} ${G.name}　BPM ${s.bpm}`,W/2,170+(tl.length>1?120:66));
+  g.font='600 26px sans-serif';g.fillStyle='rgba(255,255,255,.8)';g.fillText(`${G.name}　BPM ${s.bpm}`,W/2,170+(tl.length>1?120:66));
   const st=ts/s.s16,p=phraseAt(s,st);
   if(state.lines.length){
     const {done,all}=lyricState(s,st,p);
@@ -2553,14 +2634,101 @@ function drawVideoFrame(ts,an){
   const pr=clamp(ts/playLen(s),0,1);g.fillStyle='rgba(255,255,255,.3)';g.fillRect(80,1200,560,6);g.fillStyle='#fff';g.fillRect(80,1200,560*pr,6);
   g.font='600 22px sans-serif';g.fillStyle='rgba(255,255,255,.6)';g.fillText('made with きぶんソング',W/2,1245);
 }
+/* ---- 投稿パッケージ（写真＋曲の縦型動画） ---- */
+const pkg={img:null};const pc2=$('#pkgPrev');
+function pkgDraw(g,W,H,ts,an){const s=state.song;if(!s)return;
+  const motion=$('#pkgMotion').checked,dur=s.loop?loopLen(s):playLen(s),pr=clamp(ts/Math.max(1,dur),0,1);
+  if(pkg.img){const im=pkg.img,z=(+$('#pkgZ').value)/100*(motion?1+.07*pr:1);
+    const sc=Math.max(W/im.width,H/im.height)*z,dw=im.width*sc,dh=im.height*sc;               // 9:16に合わせて中央を切り抜く（cover）
+    const ox=(W-dw)/2-(dw-W)/2*(+$('#pkgX').value)/100,oy=(H-dh)/2-(dh-H)/2*(+$('#pkgY').value)/100;
+    g.fillStyle='#000';g.fillRect(0,0,W,H);g.drawImage(im,ox,oy,dw,dh);}
+  else{// おまかせ背景：曲の色でゆっくり動くグラデーション
+    const col=GENRES[s.genre].colors,t=Math.max(0,ts);const gr=g.createLinearGradient(0,0,W*(.5+.3*Math.cos(t*.2)),H);gr.addColorStop(0,col[0]);gr.addColorStop(.6,col[1]);gr.addColorStop(1,col[2]);
+    g.fillStyle=gr;g.fillRect(0,0,W,H);let lvl=0;if(an){const fd=new Uint8Array(an.frequencyBinCount);an.getByteFrequencyData(fd);for(let i=0;i<24;i++)lvl+=fd[i];lvl/=24*255;}
+    for(let i=0;i<5;i++){const x=W*(.5+.38*Math.sin(t*.3+i*1.7)),y=H*(.45+.3*Math.cos(t*.23+i*2.1)),r=W*(.19+.08*Math.sin(t*.5+i))+lvl*W*.2;
+      const rg=g.createRadialGradient(x,y,0,x,y,r);rg.addColorStop(0,'rgba(255,255,255,.22)');rg.addColorStop(1,'rgba(255,255,255,0)');g.fillStyle=rg;g.fillRect(0,0,W,H);}}
+  if(typeof txtDraw==='function')txtDraw(g,W,H);}
+function pkgPreview(){if(!state.song)return;const g=pc2.getContext('2d');pkgDraw(g,pc2.width,pc2.height,0,null);}
+$('#pkgImg').onchange=async e=>{const f=e.target.files[0];if(!f)return;
+  try{const url=URL.createObjectURL(f);const im=new Image();im.src=url;await im.decode();
+    // 大きすぎる写真は縮めて軽くする（向きはブラウザが自動で直す）
+    const k=Math.min(1,1920/Math.max(im.naturalWidth,im.naturalHeight)),cv=document.createElement('canvas');cv.width=Math.round(im.naturalWidth*k);cv.height=Math.round(im.naturalHeight*k);
+    cv.getContext('2d').drawImage(im,0,0,cv.width,cv.height);URL.revokeObjectURL(url);pkg.img=cv;pkgPreview();toast('写真をセットしました');}
+  catch(err){toast('この写真は読み込めませんでした');}e.target.value='';};
+$('#pkgClear').onclick=()=>{pkg.img=null;pkgPreview();toast('おまかせ背景にしました');};
+for(const [id,lbl,fmt] of [['pkgX','pkgXV',v=>v],['pkgY','pkgYV',v=>v],['pkgZ','pkgZV',v=>v+'%']]){const el=$('#'+id);el.oninput=()=>{$('#'+lbl).textContent=fmt(el.value);pkgPreview();};}
+$('#pkgMotion').onchange=pkgPreview;
+/* ---- 写真に文字を入れる（テキストボックス） ---- */
+// 字体：Webフォント（読み込めない環境では近い雰囲気の端末フォントで代用）
+const TXT_FONTS={
+  pop:{name:'まるポップ',fam:'"Mochiy Pop One","Hiragino Maru Gothic ProN",sans-serif',w:400},
+  hachi:{name:'てがき',fam:'"Hachi Maru Pop","Hiragino Maru Gothic ProN",sans-serif',w:400},
+  rock:{name:'ロック',fam:'"RocknRoll One","Hiragino Sans",sans-serif',w:400},
+  dela:{name:'ぶっとい',fam:'"Dela Gothic One","Hiragino Sans",sans-serif',w:400},
+  train:{name:'ネオン線',fam:'"Train One","Hiragino Sans",sans-serif',w:400},
+  reggae:{name:'ストリート',fam:'"Reggae One","Hiragino Sans",sans-serif',w:400},
+  dot:{name:'ドット',fam:'"DotGothic16",monospace',w:400},
+  retro:{name:'レトロ明朝',fam:'"Kaisei Decol","Hiragino Mincho ProN","Yu Mincho",serif',w:700},
+  mincho:{name:'しずか明朝',fam:'"Shippori Mincho","Hiragino Mincho ProN","Yu Mincho",serif',w:500},
+  yusei:{name:'ゆるペン',fam:'"Yusei Magic","Hiragino Maru Gothic ProN",sans-serif',w:400}};
+const TXT_BOX={plain:'影だけ',outline:'ふちどり',box:'ボックス',label:'ラベル',neon:'ネオン',bubble:'ふきだし'};
+const TXT_COLORS=[['#ffffff','白'],['#1f1c18','黒'],['#ffd23f','黄'],['#ff5b8a','ピンク'],['#4fd1c5','ミント'],['#e0532b','オレンジ']];
+// ジャンルごとのおすすめ（初期値）
+const TXT_GENRE={kawaii:['hachi','outline','#ff5b8a'],kfb:['pop','bubble','#ffffff'],band:['rock','label','#ffffff'],drock:['rock','box','#ffd23f'],city:['retro','plain','#ffffff'],
+  emo:['mincho','plain','#ffffff'],yoa:['pop','box','#ffffff'],zuto:['retro','label','#ffd23f'],electro:['train','neon','#4fd1c5'],edark:['mincho','neon','#ff5b8a'],
+  afro:['reggae','box','#ffd23f'],ukg:['dela','outline','#ffffff'],phonk:['dela','outline','#e0532b'],plugg:['yusei','plain','#ffffff'],kpop:['pop','neon','#ff5b8a'],
+  dubstep:['dela','neon','#4fd1c5'],ambient:['mincho','plain','#ffffff'],garage:['rock','box','#ffffff'],grunge:['reggae','outline','#ffffff'],dream:['yusei','plain','#ffffff'],bedroom:['hachi','label','#ffffff']};
+const txt={text:'',font:'pop',box:'outline',color:'#ffffff',size:100,x:.5,y:.78,auto:true};
+(()=>{const l=document.createElement('link');l.rel='stylesheet';
+  l.href='https://fonts.googleapis.com/css2?family=Mochiy+Pop+One&family=Hachi+Maru+Pop&family=RocknRoll+One&family=Dela+Gothic+One&family=Train+One&family=Reggae+One&family=DotGothic16&family=Kaisei+Decol:wght@700&family=Shippori+Mincho:wght@500&family=Yusei+Magic&display=swap';
+  l.onload=()=>{try{document.fonts.ready.then(()=>{txtChips();pkgPreview();});}catch(e){}};document.head.appendChild(l);})();
+async function txtFontReady(){const F=TXT_FONTS[txt.font];try{await document.fonts.load(`${F.w} 40px ${F.fam}`,txt.text||'あA');}catch(e){}}
+function txtApplyGenre(){if(!txt.auto||!state.song)return;const r=TXT_GENRE[state.song.genre]||['pop','outline','#ffffff'];txt.font=r[0];txt.box=r[1];txt.color=r[2];txtChips();}
+function txtLines(g,text,maxW){const out=[];for(const para of text.split('\n')){let line='';for(const ch of Array.from(para)){if(g.measureText(line+ch).width>maxW&&line){out.push(line);line=ch;}else line+=ch;}out.push(line);}return out.filter((l,i,a)=>l||a.length===1).slice(0,5);}
+const rr=(g,x,y,w,h,r)=>{g.beginPath();g.moveTo(x+r,y);g.arcTo(x+w,y,x+w,y+h,r);g.arcTo(x+w,y+h,x,y+h,r);g.arcTo(x,y+h,x,y,r);g.arcTo(x,y,x+w,y,r);g.closePath();};
+function txtDraw(g,W,H){if(!txt.text.trim())return null;const F=TXT_FONTS[txt.font],fs=W*.088*txt.size/100,lh=fs*1.28;
+  g.save();g.font=`${F.w} ${fs}px ${F.fam}`;g.textAlign='center';g.textBaseline='middle';
+  const lines=txtLines(g,txt.text,W*.82),tw=Math.max(...lines.map(l=>g.measureText(l).width)),th=lines.length*lh;
+  const cx=txt.x*W,cy=txt.y*H,pad=fs*.45,bx=cx-tw/2-pad,by=cy-th/2-pad*.7,bw=tw+pad*2,bh=th+pad*1.4;const col=txt.color,dark=col==='#1f1c18';
+  const contrast=dark?'#ffffff':'#1f1c18';
+  if(txt.box==='box'){g.fillStyle=dark?'rgba(255,255,255,.88)':'rgba(20,18,16,.72)';rr(g,bx,by,bw,bh,fs*.25);g.fill();}
+  if(txt.box==='label'){g.translate(cx,cy);g.rotate(-.04);g.translate(-cx,-cy);g.fillStyle=col;g.fillRect(bx,by,bw,bh);g.strokeStyle=contrast;g.lineWidth=fs*.08;g.strokeRect(bx,by,bw,bh);}
+  if(txt.box==='bubble'){g.fillStyle=dark?'#1f1c18':'#ffffff';rr(g,bx,by,bw,bh,fs*.6);g.fill();g.beginPath();g.moveTo(cx-fs*.3,by+bh-1);g.lineTo(cx-fs*.6,by+bh+fs*.55);g.lineTo(cx+fs*.25,by+bh-1);g.fill();}
+  lines.forEach((l,i)=>{const y=cy-th/2+lh*(i+.5);
+    if(txt.box==='label'){g.fillStyle=contrast;g.fillText(l,cx,y);return;}
+    if(txt.box==='bubble'){g.fillStyle=dark?'#ffffff':(col==='#ffffff'?'#1f1c18':col);g.fillText(l,cx,y);return;}
+    if(txt.box==='outline'){g.lineJoin='round';g.lineWidth=fs*.22;g.strokeStyle=contrast;g.strokeText(l,cx,y);g.fillStyle=col;g.fillText(l,cx,y);return;}
+    if(txt.box==='neon'){g.shadowColor=col;g.shadowBlur=fs*.6;g.fillStyle='#ffffff';g.fillText(l,cx,y);g.shadowBlur=fs*.25;g.fillText(l,cx,y);g.shadowBlur=0;g.lineWidth=fs*.04;g.strokeStyle=col;g.strokeText(l,cx,y);return;}
+    if(txt.box!=='box'){g.shadowColor='rgba(0,0,0,.55)';g.shadowBlur=fs*.25;g.shadowOffsetY=fs*.06;}
+    g.fillStyle=col;g.fillText(l,cx,y);g.shadowBlur=0;g.shadowOffsetY=0;});
+  g.restore();return {x:bx/W,y:by/H,w:bw/W,h:bh/H};}
+function txtChips(){
+  const fe=$('#txtFont');fe.innerHTML='';for(const [k,F] of Object.entries(TXT_FONTS)){const b=document.createElement('button');b.className='chip'+(txt.font===k?' on':'');b.textContent=F.name;b.style.fontFamily=F.fam;b.style.fontWeight=F.w;
+    b.onclick=async()=>{txt.font=k;txt.auto=false;txtChips();await txtFontReady();pkgPreview();};fe.appendChild(b);}
+  const be=$('#txtBox');be.innerHTML='';for(const [k,n] of Object.entries(TXT_BOX)){const b=document.createElement('button');b.className='chip'+(txt.box===k?' on':'');b.textContent=n;
+    b.onclick=()=>{txt.box=k;txt.auto=false;txtChips();pkgPreview();};be.appendChild(b);}
+  const ce=$('#txtColor');ce.innerHTML='';for(const [c,n] of TXT_COLORS){const b=document.createElement('button');b.className='swatch'+(txt.color===c?' on':'');b.style.background=c;b.title=n;b.setAttribute('aria-label',n);
+    b.onclick=()=>{txt.color=c;txt.auto=false;txtChips();pkgPreview();};ce.appendChild(b);}}
+$('#txtIn').oninput=async e=>{txt.text=e.target.value;await txtFontReady();pkgPreview();};
+$('#txtSize').oninput=e=>{txt.size=+e.target.value;$('#txtSizeV').textContent=txt.size+'%';pkgPreview();};
+for(const [id,y] of [['txtTop',.16],['txtMid',.5],['txtBot',.8]])$('#'+id).onclick=()=>{txt.x=.5;txt.y=y;pkgPreview();};
+$('#txtAuto').onclick=()=>{txt.auto=true;txtApplyGenre();txtFontReady().then(pkgPreview);};
+// プレビュー上で文字をドラッグして動かす
+(()=>{let drag=null;const pos=e=>{const r=pc2.getBoundingClientRect();return {x:(e.clientX-r.left)/r.width,y:(e.clientY-r.top)/r.height};};
+  pc2.style.touchAction='none';
+  pc2.addEventListener('pointerdown',e=>{if(!txt.text.trim())return;const p=pos(e);drag={dx:txt.x-p.x,dy:txt.y-p.y};pc2.setPointerCapture(e.pointerId);});
+  pc2.addEventListener('pointermove',e=>{if(!drag)return;const p=pos(e);txt.x=clamp(p.x+drag.dx,.1,.9);txt.y=clamp(p.y+drag.dy,.06,.94);pkgPreview();});
+  const up=()=>{drag=null;};pc2.addEventListener('pointerup',up);pc2.addEventListener('pointercancel',up);})();
+txtChips();
 $('#vidBtn').onclick=async()=>{
-  if(!state.mixBuf)return;
+  if(!state.mixBuf)return;await txtFontReady();
   if(!vc.captureStream||!window.MediaRecorder){toast('このブラウザは動画作成に未対応です');return;}
   stopAll();const c=getCtx();await c.resume();
   $('#vwrap').style.display='block';vc.style.display='block';$('#vprev').style.display='none';
   const md=c.createMediaStreamDestination(),an=c.createAnalyser();an.fftSize=256;an.smoothingTimeConstant=.75;
   const src=c.createBufferSource();src.buffer=state.mixBuf;src.connect(an);an.connect(md);an.connect(c.destination);
-  drawVideoFrame(0,an);
+  const lyr=$('#pkgLyrics').checked,frame=(ts,a)=>lyr?drawVideoFrame(ts,a):pkgDraw(vc.getContext('2d'),720,1280,ts,a);
+  frame(0,an);
   const vs=vc.captureStream(30);const ms=new MediaStream([...vs.getVideoTracks(),...md.stream.getAudioTracks()]);
   const types=['video/mp4;codecs=avc1.42E01E,mp4a.40.2','video/mp4','video/webm;codecs=vp9,opus','video/webm;codecs=vp8,opus','video/webm'];
   const mime=types.find(t=>MediaRecorder.isTypeSupported&&MediaRecorder.isTypeSupported(t));
@@ -2571,7 +2739,7 @@ $('#vidBtn').onclick=async()=>{
     const v=$('#vprev');v.src=URL.createObjectURL(state.videoBlob);vc.style.display='none';v.style.display='block';
     $('#vidStatus').textContent=`動画ができました（${state.videoExt.toUpperCase()}）。保存または共有してください。`;$('#vidBtn').disabled=false;setReady();};
   mr.start(500);const t0=c.currentTime+.15;src.start(t0);const dur=state.song.loop?state.mixBuf.duration:songDur(state.song)-.5;
-  const loop=()=>{const ts=c.currentTime-t0;drawVideoFrame(ts,an);if(ts<dur)requestAnimationFrame(loop);else{try{mr.stop();}catch(e){}try{src.disconnect();}catch(e){}}};
+  const loop=()=>{const ts=c.currentTime-t0;frame(ts,an);if(ts<dur)requestAnimationFrame(loop);else{try{mr.stop();}catch(e){}try{src.disconnect();}catch(e){}}};
   requestAnimationFrame(loop);
 };
 async function saveBlob(blob,name){
